@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JavaScript Promises</title>
+</head>
+<body>
+    <h1>JavaScript promises Examples </h1>
+    <script>
+
+        // Creating promise
+        let myPromise = new Promise((resolve , reject) => {
+            let marks = 85;
+            if(marks >= 35) {
+                resolve("Student Passed Successfully");
+            }
+            else{
+                reject("Student Failed");
+            }
+        });
+
+        myPromise 
+        .then((result) =>
+        console.log(result))
+        .catch((error) =>
+        console.log(error));
+    
+
+        // Fetch using promise
+
+        let userdata = fetch("http://jsonplaceholder.typicode.com/users/1");
+        userdata
+        .then((response) => response.json())
+        .then((data) => console.log("user Details:" , data))
+        .catch ((error) =>
+    console.log(error));
+
+
+    // Async Await with fetch user 
+    async function getUser()  {
+        try {
+            let response = await fetch (
+                "https://jsonplaceholder.typicode.com/users/2");
+                 
+                let data = await response.json();   
+                console.log("Secong User Details:", data);
+        }   catch (error) {
+            console.log("Error:",error);
+        }
+    } 
+
+    getUser();
+    </script>
+</body>
+</html>
