@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6 Features</title>
+</head>
+<body>
+
+    <script>
+
+       //   // 1. Object destructuring
+        let employee = {
+            id: 201,
+            name: "Arjun",
+            salary: 30000
+        }
+
+        let {id, name, salary} = employee
+
+        console.log(id)
+        console.log(name)
+        console.log(salary)
+
+
+        //  // 2. Array destructuring
+        let fruits = ["Apple", "Mango", "Orange", "Grapes"]
+
+        let [f1, f2, f3, f4] = fruits
+
+        console.log(f1)
+        console.log(f2)
+        console.log(f3)
+        console.log(f4)
+
+
+        // // 3. Spread operator
+        let boys = ["Rahul", "Kiran"]
+        let girls = ["Priya", "Divya"]
+
+        let students = [...boys, ...girls]
+
+        console.log(students)
+
+
+       //  // 4. Rest parameters
+        function total(...prices) {
+            let sum = 0
+
+            for(let price of prices) {
+                sum = sum + price
+            }
+
+            console.log(sum)
+        }
+
+        total(100, 200, 300, 400)
+
+
+       //  // 5. Template literals
+        let product = "Laptop"
+        let price = 45000
+        let brand = "Dell"
+
+        let details = `Product is ${product},
+        price is ${price},
+        brand is ${brand}`
+
+        console.log(details)
+
+    </script>
+
+</body>
+</html>
